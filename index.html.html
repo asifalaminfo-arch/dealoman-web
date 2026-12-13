@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DealOman — Price &amp; Deal Compare</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --red: #c8102e;
+      --green: #007a3d;
+      --accent-soft: #ecfdf5;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --accent-soft: #064e3b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.2s, color 0.2s;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem; text-decoration: none; color: var(--text); }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--red) 0%, var(--green) 100%);
+      display: grid; place-items: center; color: #fff; font-size: 0.9rem; font-weight: 800;
+    }
+    .nav-links { display: flex; align-items: center; gap: 18px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.92rem; font-weight: 600; }
+    .nav-links a:hover { color: var(--text); }
+    .theme-btn {
+      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
+      padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: 0.85rem; font-weight: 600;
+    }
+    .hero {
+      padding: 64px 0 48px; text-align: center;
+    }
+    .pill {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--green);
+      font-size: 0.82rem; font-weight: 700; margin-bottom: 16px;
+    }
+    .hero h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); line-height: 1.15; margin-bottom: 16px; letter-spacing: -0.02em; }
+    .hero p { max-width: 640px; margin: 0 auto 28px; color: var(--muted); font-size: 1.05rem; }
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .btn-primary {
+      background: var(--green); color: #fff; padding: 13px 26px; border-radius: 12px;
+      text-decoration: none; font-weight: 700; font-size: 0.98rem;
+    }
+    .btn-secondary {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      padding: 13px 24px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 0.98rem;
+    }
+    .stores-strip {
+      margin: 20px auto 0; max-width: 820px; padding: 18px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+    }
+    .store-chip {
+      padding: 6px 13px; border-radius: 999px; background: var(--surface-alt);
+      font-size: 0.84rem; font-weight: 600; color: var(--muted);
+    }
+    section { padding: 48px 0; }
+    .section-title { text-align: center; font-size: 1.7rem; margin-bottom: 8px; }
+    .section-sub { text-align: center; color: var(--muted); margin-bottom: 32px; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px;
+    }
+    .card-badge {
+      display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 3px 8px;
+      border-radius: 6px; background: var(--surface-alt); color: var(--red); margin-bottom: 10px;
+    }
+    .card h3 { font-size: 1.08rem; margin-bottom: 6px; }
+    .card p { font-size: 0.92rem; color: var(--muted); }
+    footer {
+      border-top: 1px solid var(--border); background: var(--surface);
+      padding: 28px 0; margin-top: 32px; font-size: 0.88rem; color: var(--muted);
+    }
+    .footer-inner {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    .footer-links a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">DO</span>
+        <span>DealOman</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <button class="theme-btn" id="themeToggle" type="button">Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="pill">Built for Oman • Compare in OMR</span>
+      <h1>Compare Prices &amp; Deals Across Oman in One App</h1>
+      <p>
+        Check live air tickets, hotel rates, electronics, verified store coupons, and food or grocery deals in Omani Rials (OMR) before you buy.
+      </p>
+      <div class="cta-row">
+        <a class="btn-primary" href="#features">Explore Features</a>
+        <a class="btn-secondary" href="privacy.html">Privacy &amp; Data Policy</a>
+      </div>
+
+      <div class="stores-strip">
+        <span class="store-chip">Amazon.ae</span>
+        <span class="store-chip">Noon</span>
+        <span class="store-chip">Sharaf DG</span>
+        <span class="store-chip">Extra Oman</span>
+        <span class="store-chip">Oman Air</span>
+        <span class="store-chip">SalamAir</span>
+        <span class="store-chip">Talabat</span>
+        <span class="store-chip">LuLu</span>
+        <span class="store-chip">Carrefour</span>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2 class="section-title">Everything You Need to Save in Oman</h2>
+      <p class="section-sub">Fast, lightweight comparison tools designed for Muscat, Sohar, Salalah, and across the Sultanate.</p>
+      <div class="grid">
+        <div class="card">
+          <span class="card-badge">LIVE RATES</span>
+          <h3>Flight &amp; Hotel Compare</h3>
+          <p>Search Oman Air, SalamAir, and international routes side by side to book at the lowest OMR fare.</p>
+        </div>
+        <div class="card">
+          <span class="card-badge">SMART BROWSER</span>
+          <h3>Super Browse</h3>
+          <p>Shop inside your favorite stores while DealOman checks 30-day price history and cheaper alternatives.</p>
+        </div>
+        <div class="card">
+          <span class="card-badge">FAKE DEAL CHECK</span>
+          <h3>Price History &amp; Alerts</h3>
+          <p>Spot inflated MRP discounts with real price graphs and get instant notifications when prices drop.</p>
+        </div>
+        <div class="card">
+          <span class="card-badge">IN-STORE</span>
+          <h3>Barcode Scanner</h3>
+          <p>Scan any product barcode in a mall or hypermarket to see if it costs less online or at another store.</p>
+        </div>
+        <div class="card">
+          <span class="card-badge">COUPONS</span>
+          <h3>Verified Deals</h3>
+          <p>Working promo codes and weekend steals across electronics, fashion, and travel stores.</p>
+        </div>
+        <div class="card">
+          <span class="card-badge">PERSONALIZED</span>
+          <h3>Light, Dark &amp; Bilingual</h3>
+          <p>Switch effortlessly between System, Light, and Dark modes with clean OMR (3-decimal baisa) pricing.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 DealOman: Price &amp; Deal Compare.</div>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="privacy.html#delete-account">Delete Account</a>
+        <a href="mailto:support@dealoman.app">Contact Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const btn = document.getElementById("themeToggle");
+    const saved = localStorage.getItem("dealoman-theme");
+    if (saved) root.setAttribute("data-theme", saved);
+    else if (window.matchMedia("(prefers-color-scheme: dark)").matches) root.setAttribute("data-theme", "dark");
+
+    function updateLabel() {
+      btn.textContent = root.getAttribute("data-theme") === "dark" ? "Light Mode" : "Dark Mode";
+    }
+    updateLabel();
+    btn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("dealoman-theme", next);
+      updateLabel();
+    });
+  </script>
+</body>
+</html>
